@@ -41,9 +41,12 @@ jobs:
           git commit -m "chore: sync public assets from live mcp.makemula.ai"
           git push --force origin "${BRANCH}"
           if ! gh pr view "${BRANCH}" >/dev/null 2>&1; then
-            gh pr create \
+            if ! gh pr create \
               --base main \
               --head "${BRANCH}" \
               --title "chore: sync public assets from live mcp.makemula.ai" \
-              --body "Automated pull-only sync from already-public production endpoints (\`https://mcp.makemula.ai/static/mula_privacy_gatekeeper.js\` and \`https://mcp.makemula.ai/.well-known/mcp.json\`). Review diff before merging."
+              --body "Automated pull-only sync from already-public production endpoints (\`https://mcp.makemula.ai/static/mula_privacy_gatekeeper.js\` and \`https://mcp.makemula.ai/.well-known/mcp.json\`). Review diff before merging."; then
+              echo "Org policy blocks Actions from opening PRs automatically. Open PR manually:" | tee -a "$GITHUB_STEP_SUMMARY"
+              echo "https://github.com/makemula-ai/mula-mcp/compare/main...${BRANCH}?expand=1" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
           fi
