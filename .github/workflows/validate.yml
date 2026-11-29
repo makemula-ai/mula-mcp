@@ -1,0 +1,25 @@
+name: Validate Public Repo
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate server.json schema, JSON configs, and zero-leak gates
+        run: python3 scripts/sync_from_live.py --validate
+      - name: Check JS syntax with Node
+        run: |
+          node --check tools/mula_privacy_gatekeeper.js
+          node --check tools/ortb2_console_audit.js

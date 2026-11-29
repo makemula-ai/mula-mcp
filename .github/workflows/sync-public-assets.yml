@@ -1,0 +1,49 @@
+name: Sync Public Assets From Production
+
+on:
+  schedule:
+    - cron: "0 15 * * 1" # Mondays 15:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: sync-public-assets
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Pull live public endpoints and validate
+        run: python3 scripts/sync_from_live.py --sync --validate
+      - name: Verify JS syntax
+        run: node --check tools/mula_privacy_gatekeeper.js
+      - name: Open Pull Request if public assets changed
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet; then
+            echo "No public asset changes detected."
+            exit 0
+          fi
+          BRANCH="chore/sync-public-assets"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "${BRANCH}"
+          git add tools/mula_privacy_gatekeeper.js server.json
+          git commit -m "chore: sync public assets from live mcp.makemula.ai"
+          git push --force origin "${BRANCH}"
+          if ! gh pr view "${BRANCH}" >/dev/null 2>&1; then
+            gh pr create \
+              --base main \
+              --head "${BRANCH}" \
+              --title "chore: sync public assets from live mcp.makemula.ai" \
+              --body "Automated pull-only sync from already-public production endpoints (\`https://mcp.makemula.ai/static/mula_privacy_gatekeeper.js\` and \`https://mcp.makemula.ai/.well-known/mcp.json\`). Review diff before merging."
+          fi
