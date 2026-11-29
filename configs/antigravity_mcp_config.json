@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "mula": {
+      "serverUrl": "https://mcp.makemula.ai/mcp?preset=demo"
+    }
+  }
+}

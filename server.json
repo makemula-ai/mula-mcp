@@ -1,0 +1,71 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.makemula/mula-mcp",
+  "title": "Mula MCP Server",
+  "description": "Governed AdOps MCP server for GAM 360, Prebid, SSP yield audits, and AdCP v3.1.1 publisher deals.",
+  "version": "1.5.1",
+  "websiteUrl": "https://mcp.makemula.ai/",
+  "repository": {
+    "id": "1477148100",
+    "url": "https://github.com/makemula-ai/mula-mcp",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://makemula.ai/mula-icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://makemula.ai/favicon.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": [
+        "any"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.makemula.ai/mcp?preset=demo"
+    },
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.makemula.ai/mcp?preset=core&compact=1",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "OAuth 2.1 Bearer token or Mula workspace Bearer token (optional when client discovers OAuth 2.1 automatically via /.well-known/oauth-protected-resource).",
+          "isRequired": false,
+          "isSecret": true
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "vendor": "Mula",
+      "product": "Mula MCP",
+      "publisherUrl": "https://makemula.ai/",
+      "documentationUrl": "https://mcp.makemula.ai/docs.md",
+      "llmsTxtUrl": "https://mcp.makemula.ai/llms.txt",
+      "statusUrl": "https://mcp.makemula.ai/status",
+      "stackConfiguratorUrl": "https://makemula.ai/stack",
+      "cookbookUrl": "https://makemula.ai/cookbook",
+      "signalAuditorUrl": "https://makemula.ai/signal-auditor",
+      "sellerAgentUrl": "https://makemula.ai/seller-agent",
+      "oauthProtectedResource": "https://mcp.makemula.ai/.well-known/oauth-protected-resource",
+      "oauthAuthorizationServer": "https://mcp.makemula.ai/.well-known/oauth-authorization-server",
+      "capabilities": {
+        "tools": 32,
+        "coreTools": 10,
+        "demoTools": 6,
+        "prompts": 12,
+        "resources": 6,
+        "skills": 6
+      }
+    }
+  }
+}

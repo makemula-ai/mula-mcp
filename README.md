@@ -1,0 +1,124 @@
+# Mula MCP — Governed AdOps MCP Server for Digital Publishers
+
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.makemula%2Fmula--mcp-b84a24)](https://mcp.makemula.ai/.well-known/mcp.json)
+[![Protocol](https://img.shields.io/badge/MCP-Streamable_HTTP-23633d)](https://mcp.makemula.ai/docs.md)
+[![License: MIT](https://img.shields.io/badge/Open_Tools_License-MIT-161310)](./LICENSE)
+
+**Mula MCP** (`https://mcp.makemula.ai`, Registry ID: `ai.makemula/mula-mcp`) is the official Model Context Protocol (MCP) server by **[Mula](https://makemula.ai)** for Web and CTV publishers. Connect **Claude, ChatGPT, Cursor, Claude Code, OpenAI Codex, Google Antigravity, Traycer, Capy, or Devin** to Google Ad Manager 360 (`GAM 360`), Prebid, connected SSPs, CTV VAST/SSAI streams, and AdCP v3.1.1 sell-side workflows — with `$0` SaaS fees and `$0.00` AI token markups.
+
+> **Read the Mula MCP documentation at https://mcp.makemula.ai/docs.md**
+
+---
+
+## Why Publishers Use Mula MCP
+
+- **Instant Keyless Sandbox (`?preset=demo`):** Connect with zero authentication or signup to run live domain `ads.txt` / ad-stack X-rays, draft IO staging simulations, and Prebid latency audits.
+- **Deterministic Governance & Draft-Only Staging:** Mula-governed GAM 360 campaign writes stage strictly in `DRAFT` behind publisher-confirmed 15-minute one-time approval codes, rate-card floor guardrails (`±15%` max step), and `<15ms` versioned ledger rollback.
+- **Token-Lean Production Preset (`?preset=core&compact=1`):** Cuts MCP tool schema overhead by `77.0%` vs. full enterprise discovery and trims response bytes by `25.9%–41.9%`.
+- **Open, Self-Hostable Publisher Utilities Included:** This repository includes Mula's free, zero-dependency `<head>` privacy gatekeeper (`tools/mula_privacy_gatekeeper.js`) and read-only OpenRTB 2.6 `ortb2` DevTools capture snippet (`tools/ortb2_console_audit.js`).
+
+---
+
+## Quick Connect (Streamable HTTP)
+
+### Endpoints
+
+| Mode | Streamable HTTP URL | Auth | Tools |
+| :--- | :--- | :--- | :---: |
+| **Demo Sandbox (Start Here)** | `https://mcp.makemula.ai/mcp?preset=demo` | None (`noauth`) | `6` |
+| **Partner Core (Token-Lean)** | `https://mcp.makemula.ai/mcp?preset=core&compact=1` | OAuth 2.1 (`S256` PKCE) or `Authorization: Bearer` | `10` |
+| **Privacy & Compliance Core** | `https://mcp.makemula.ai/mcp?preset=privacy-core&compact=1` | OAuth 2.1 or `Authorization: Bearer` | `5` |
+| **Full Canonical Suite** | `https://mcp.makemula.ai/mcp` | OAuth 2.1 or `Authorization: Bearer` | `32` |
+
+### Claude Code & OpenAI Codex CLI
+
+```bash
+claude mcp add --transport http mula "https://mcp.makemula.ai/mcp?preset=demo"
+codex mcp add mula --url "https://mcp.makemula.ai/mcp?preset=demo"
+```
+
+### Cursor (`.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "mula": {
+      "url": "https://mcp.makemula.ai/mcp?preset=demo"
+    }
+  }
+}
+```
+
+### Claude Desktop (`claude_desktop_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "mula": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.makemula.ai/mcp?preset=demo"
+      ]
+    }
+  }
+}
+```
+
+### ChatGPT (Web, Desktop & Mobile)
+
+1. Open **Settings -> Apps / Connectors -> Create** (or **Plugins -> + -> Server URL**).
+2. Set **Server URL** to `https://mcp.makemula.ai/mcp?preset=demo` (`No authentication`) for instant evaluation, or `https://mcp.makemula.ai/mcp?preset=core&compact=1` (`OAuth`) for your publisher workspace.
+
+### Google Antigravity (`~/.gemini/config/mcp_config.json`)
+
+```json
+{
+  "mcpServers": {
+    "mula": {
+      "serverUrl": "https://mcp.makemula.ai/mcp?preset=demo"
+    }
+  }
+}
+```
+
+Want a tailored multi-server configuration for your exact ad server, wrapper, SSPs, and AI client? Run a 30-second scan at **[makemula.ai/stack](https://makemula.ai/stack)**.
+
+---
+
+## Core AdOps Capabilities (32 Canonical Tools)
+
+| Domain | What Your Team Can Run |
+| :--- | :--- |
+| **GAM 360 Trafficking & Launch Proof** | Parse multi-line agency PDF insertion orders into `DRAFT` GAM 360 orders/line items, verify inventory forecasts, preflight creative tags across `11` ad servers, and capture popup-free desktop/mobile launch screenshots. |
+| **Prebid & OpenRTB 2.6 Signal Hygiene** | Audit live `pbjs` bidder latency and timeout impact, detect silent SSP stripping on custom `ortb2.*.ext.*` paths, and generate IAB Seller-Defined Audience (`SDA`) patches. |
+| **Multi-SSP Yield & Discrepancy Ops** | Reconcile GAM delivery logs against connected SSPs, diagnose Friday PMP underdelivery, and stage governed floor updates with instant versioned rollback. |
+| **CTV VAST & SSAI Pod QA** | Validate VAST XML wrapper hop depth, competitive category pod separation, CALM Act loudness, and SSAI privacy macros across GAM DAI, FreeWheel, SpringServe, Publica, and MediaTailor. |
+| **Mula Sell-Side Agent (`AdCP v3.1.1` & `IAB AAMP`)** | Make first-party Web and CTV inventory discoverable via `/.well-known/ads-agent.json`, defend publisher floors against buyer AI bid shading, and stage incoming direct/PMP deals in `DRAFT`. |
+| **Open Web & CTV Privacy Compliance** | Audit `<head>` pre-consent tag execution, `Sec-GPC: 1`, `TCF v2.3`, `GPP v1.1`, and cached identity token eviction (`18` IDs). |
+
+---
+
+## Included Open Publisher Utilities (`MIT`)
+
+- [`tools/mula_privacy_gatekeeper.js`](./tools/mula_privacy_gatekeeper.js) — Zero-dependency, self-hostable `~30 KB` `<head>` privacy gatekeeper that holds non-exempt 3P tags until CMP resolution, honors `Sec-GPC: 1`, and preserves lawful contextual bidding (`ltd=1` / `rdp=1`).
+- [`tools/ortb2_console_audit.js`](./tools/ortb2_console_audit.js) — Read-only Chrome DevTools snippet to capture live Prebid `ortb2`, `user.ext.eids`, RTD providers, and GPT targeting for instant analysis at [makemula.ai/signal-auditor](https://makemula.ai/signal-auditor).
+- [`server.json`](./server.json) — Official MCP Registry manifest (`2025-12-11` schema) for `ai.makemula/mula-mcp`.
+- [`configs/`](./configs/) — Ready-to-copy client configurations for Claude Desktop, Cursor, and Google Antigravity.
+
+---
+
+## Official Links & Discovery Endpoints
+
+- **Publisher Website:** https://makemula.ai/
+- **Interactive Ad Stack Configurator:** https://makemula.ai/stack
+- **AdOps & Yield Cookbook (Un-Gated Recipes):** https://makemula.ai/cookbook
+- **OpenRTB 2.6 Signal Auditor:** https://makemula.ai/signal-auditor
+- **Mula Sell-Side Agent Showcase:** https://makemula.ai/seller-agent
+- **Security, Guardrails & Onboarding FAQ:** https://makemula.ai/faq
+- **MCP Developer Portal:** https://mcp.makemula.ai/
+- **Agent Reference Manual (Markdown):** https://mcp.makemula.ai/docs.md
+- **LLM Discovery (`llms.txt`):** https://mcp.makemula.ai/llms.txt
+- **MCP Registry Manifest:** https://mcp.makemula.ai/.well-known/mcp.json
+- **Live Status Page:** https://mcp.makemula.ai/status
