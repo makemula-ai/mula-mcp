@@ -2,6 +2,7 @@
 
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.makemula%2Fmula--mcp-b84a24)](https://registry.modelcontextprotocol.io/v0.1/servers/ai.makemula%2Fmula-mcp/versions/latest)
 [![mcptry](https://mcptry.com/badge/ai.makemula/mula-mcp)](https://mcptry.com/servers/ai.makemula/mula-mcp)
+[![Mula MCP Server — Serverdex Report Card A](https://serverdex.io/server/ai-makemula-mula-mcp/report-badge.svg)](https://serverdex.io/server/ai-makemula-mula-mcp?utm_source=badge)
 [![Glama MCP Server](https://glama.ai/mcp/servers/makemula-ai/mula-mcp/badges/score.svg)](https://glama.ai/mcp/servers/makemula-ai/mula-mcp)
 [![Glama MCP Connector](https://glama.ai/mcp/connectors/ai.makemula/mula-mcp/badges/score.svg)](https://glama.ai/mcp/connectors/ai.makemula/mula-mcp)
 [![Protocol](https://img.shields.io/badge/MCP-Streamable_HTTP-23633d)](https://mcp.makemula.ai/docs.md)
