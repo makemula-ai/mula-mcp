@@ -1,6 +1,6 @@
 # Mula MCP — Governed AdOps MCP Server for Digital Publishers
 
-[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.makemula%2Fmula--mcp-b84a24)](https://mcp.makemula.ai/.well-known/mcp.json)
+[![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.makemula%2Fmula--mcp-b84a24)](https://registry.modelcontextprotocol.io/v0.1/servers/ai.makemula%2Fmula-mcp/versions/latest)
 [![Protocol](https://img.shields.io/badge/MCP-Streamable_HTTP-23633d)](https://mcp.makemula.ai/docs.md)
 [![License: MIT](https://img.shields.io/badge/Open_Tools_License-MIT-161310)](./LICENSE)
 
@@ -113,7 +113,7 @@ Want a tailored multi-server configuration for your exact ad server, wrapper, SS
 
 - **Publisher Website:** https://makemula.ai/
 - **Interactive Ad Stack Configurator:** https://makemula.ai/stack
-- **Ad Stack Integration Guides (GAM 360, Prebid, FreeWheel, Magnite, PubMatic):** https://makemula.ai/integrations
+- **Ad Stack Integration Guides (GAM 360, Prebid, FreeWheel, Epom, Magnite, PubMatic, Index Exchange, OpenX, Amazon APS):** https://makemula.ai/integrations
 - **AdOps & Yield Operator Guides:** https://makemula.ai/guides
 - **AdOps & Yield Cookbook (Un-Gated Recipes):** https://makemula.ai/cookbook
 - **OpenRTB 2.6 Signal Auditor:** https://makemula.ai/signal-auditor
