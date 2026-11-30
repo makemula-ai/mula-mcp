@@ -4,7 +4,7 @@
 [![Protocol](https://img.shields.io/badge/MCP-Streamable_HTTP-23633d)](https://mcp.makemula.ai/docs.md)
 [![License: MIT](https://img.shields.io/badge/Open_Tools_License-MIT-161310)](./LICENSE)
 
-**Mula MCP** (`https://mcp.makemula.ai`, Registry ID: `ai.makemula/mula-mcp`) is the official Model Context Protocol (MCP) server by **[Mula](https://makemula.ai)** for Web and CTV publishers. Connect **Claude, ChatGPT, Cursor, Claude Code, OpenAI Codex, Google Antigravity, Traycer, Capy, or Devin** to Google Ad Manager 360 (`GAM 360`), Prebid, connected SSPs, CTV VAST/SSAI streams, and AdCP v3.1.1 sell-side workflows — with `$0` SaaS fees and `$0.00` AI token markups.
+**Mula MCP** (`https://mcp.makemula.ai`, Registry ID: `ai.makemula/mula-mcp`) is the official Model Context Protocol (MCP) server by **[Mula](https://makemula.ai)** for Web and CTV publishers. Connect **Claude, ChatGPT, Cursor, Claude Code, OpenAI Codex, Google Antigravity, Traycer, Capy, or Devin** to Google Ad Manager 360 (`GAM 360`), Prebid, connected SSPs, CTV VAST/SSAI streams, and AdCP v3.1.1 sell-side workflows — with `$0` SaaS fees and `$0.00` AI token markups, funded strictly through a rev-share on net-new incremental demand.
 
 > **Read the Mula MCP documentation at https://mcp.makemula.ai/docs.md**
 
@@ -13,7 +13,7 @@
 ## Why Publishers Use Mula MCP
 
 - **Instant Keyless Sandbox (`?preset=demo`):** Connect with zero authentication or signup to run live domain `ads.txt` / ad-stack X-rays, draft IO staging simulations, and Prebid latency audits.
-- **Deterministic Governance & Draft-Only Staging:** Mula-governed GAM 360 campaign writes stage strictly in `DRAFT` behind publisher-confirmed 15-minute one-time approval codes, rate-card floor guardrails (`±15%` max step), and `<15ms` versioned ledger rollback.
+- **Deterministic Governance & Draft-Only Staging:** Mula-governed GAM 360 campaign writes stage strictly in `DRAFT` behind publisher-confirmed 15-minute one-time approval codes, rate-card floor guardrails (`±15%` max step), and instant versioned ledger rollback.
 - **Token-Lean Production Preset (`?preset=core&compact=1`):** Cuts MCP tool schema overhead by `77.0%` vs. full enterprise discovery and trims response bytes by `25.9%–41.9%`.
 - **Open, Self-Hostable Publisher Utilities Included:** This repository includes Mula's free, zero-dependency `<head>` privacy gatekeeper (`tools/mula_privacy_gatekeeper.js`) and read-only OpenRTB 2.6 `ortb2` DevTools capture snippet (`tools/ortb2_console_audit.js`).
 
@@ -113,10 +113,13 @@ Want a tailored multi-server configuration for your exact ad server, wrapper, SS
 
 - **Publisher Website:** https://makemula.ai/
 - **Interactive Ad Stack Configurator:** https://makemula.ai/stack
+- **Ad Stack Integration Guides (GAM 360, Prebid, FreeWheel, Magnite, PubMatic):** https://makemula.ai/integrations
+- **AdOps & Yield Operator Guides:** https://makemula.ai/guides
 - **AdOps & Yield Cookbook (Un-Gated Recipes):** https://makemula.ai/cookbook
 - **OpenRTB 2.6 Signal Auditor:** https://makemula.ai/signal-auditor
 - **Mula Sell-Side Agent Showcase:** https://makemula.ai/seller-agent
 - **Security, Guardrails & Onboarding FAQ:** https://makemula.ai/faq
+- **Engineering & Guides RSS Feed:** https://makemula.ai/feed.xml
 - **MCP Developer Portal:** https://mcp.makemula.ai/
 - **Agent Reference Manual (Markdown):** https://mcp.makemula.ai/docs.md
 - **LLM Discovery (`llms.txt`):** https://mcp.makemula.ai/llms.txt
