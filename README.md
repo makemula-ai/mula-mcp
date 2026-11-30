@@ -1,6 +1,7 @@
 # Mula MCP — Governed AdOps MCP Server for Digital Publishers
 
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.makemula%2Fmula--mcp-b84a24)](https://registry.modelcontextprotocol.io/v0.1/servers/ai.makemula%2Fmula-mcp/versions/latest)
+[![mcptry](https://mcptry.com/badge/ai.makemula/mula-mcp)](https://mcptry.com/servers/ai.makemula/mula-mcp)
 [![Protocol](https://img.shields.io/badge/MCP-Streamable_HTTP-23633d)](https://mcp.makemula.ai/docs.md)
 [![License: MIT](https://img.shields.io/badge/Open_Tools_License-MIT-161310)](./LICENSE)
 
