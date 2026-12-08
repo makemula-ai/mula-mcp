@@ -59,12 +59,12 @@
       "oauthProtectedResource": "https://mcp.makemula.ai/.well-known/oauth-protected-resource",
       "oauthAuthorizationServer": "https://mcp.makemula.ai/.well-known/oauth-authorization-server",
       "capabilities": {
-        "tools": 32,
+        "tools": 28,
         "coreTools": 10,
         "demoTools": 6,
-        "prompts": 12,
+        "prompts": 10,
         "resources": 6,
-        "skills": 6
+        "skills": 9
       }
     }
   }
