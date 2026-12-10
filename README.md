@@ -1,5 +1,7 @@
 # Mula MCP — Governed AdOps MCP Server for Digital Publishers
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-makemula-ai-mula-mcp-3018b38b/badge.svg)](https://www.tensorblock.co/mcp/servers/github-makemula-ai-mula-mcp-3018b38b)
+
 [![MCP Registry](https://img.shields.io/badge/MCP_Registry-ai.makemula%2Fmula--mcp-b84a24)](https://registry.modelcontextprotocol.io/v0.1/servers/ai.makemula%2Fmula-mcp/versions/latest)
 [![mcptry](https://mcptry.com/badge/ai.makemula/mula-mcp)](https://mcptry.com/servers/ai.makemula/mula-mcp)
 [![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/makemula-ai/mula-mcp)
