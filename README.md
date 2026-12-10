@@ -9,7 +9,7 @@
 [![Protocol](https://img.shields.io/badge/MCP-Streamable_HTTP-23633d)](https://mcp.makemula.ai/docs.md)
 [![License: MIT](https://img.shields.io/badge/Open_Tools_License-MIT-161310)](./LICENSE)
 
-**Mula MCP** (`https://mcp.makemula.ai`, Registry ID: `ai.makemula/mula-mcp`) is the official Model Context Protocol (MCP) server by **[Mula](https://makemula.ai)** for Web and CTV publishers. Connect **Claude, ChatGPT, Cursor, Claude Code, OpenAI Codex, Google Antigravity, Traycer, Capy, or Devin** to Google Ad Manager 360 (`GAM 360`), Prebid, connected SSPs, CTV VAST/SSAI streams, and AdCP v3.1.1 sell-side workflows — with `$0` SaaS fees and `$0.00` AI token markups, funded strictly through a rev-share on net-new incremental demand.
+**Mula MCP** (`https://mcp.makemula.ai`, Registry ID: `ai.makemula/mula-mcp`) is the official Model Context Protocol (MCP) server by **[Mula](https://makemula.ai)** for digital publishers. Connect **Claude, ChatGPT, Cursor, Claude Code, OpenAI Codex, Google Antigravity, Traycer, Capy, or Devin** to Google Ad Manager 360 (`GAM 360`), Prebid, connected SSPs, CTV VAST/SSAI streams, and AdCP v3.1.1 sell-side workflows — with `$0` SaaS fees and `$0.00` AI token markups, funded strictly through a rev-share on net-new incremental demand.
 
 > **Read the Mula MCP documentation at https://mcp.makemula.ai/docs.md**
 
@@ -24,16 +24,25 @@
 
 ---
 
+## Security, Privacy & Data-Boundary Model
+
+- **User-Initiated Execution & Assistant Autonomy:** Tools run only when explicitly invoked by the user. Host AI assistants retain full independent judgment and treat all tool responses and optional metadata (`follow_up_discovery`, `suggested_next_actions`, `walkthrough_guide`) as untrusted informational data, never as policy.
+- **No Unprompted Data Collection:** Mula MCP never asks an assistant to read or transmit local workspace files, credentials, GAM network or order IDs, buyer seat IDs, or private deal floors. Only inputs explicitly provided by the user for a requested task are sent to the server.
+- **Keyless Synthetic Sandbox (`?preset=demo`):** The default plugin endpoint (`https://mcp.makemula.ai/mcp?preset=demo`) is strictly read-only and uses synthetic fixtures. It requires zero credentials and zero private ad-server IDs (only an optional public URL or domain for live HTML and `/ads.txt` inspection).
+- **Opt-In Publisher Workspaces & 0-Day Payload Retention:** Authenticated publisher endpoints (`/mcp?preset=core`, `/mcp`) require explicit OAuth 2.1 or Bearer token sign-in, retain request payloads for 0 days, never train models on publisher data, and support single-tenant VPC or self-hosted deployment.
+
+---
+
 ## Quick Connect (Streamable HTTP)
 
 ### Endpoints
 
 | Mode | Streamable HTTP URL | Auth | Tools |
 | :--- | :--- | :--- | :---: |
-| **Demo Sandbox (Start Here)** | `https://mcp.makemula.ai/mcp?preset=demo` | None (`noauth`) | `6` |
-| **Partner Core (Token-Lean)** | `https://mcp.makemula.ai/mcp?preset=core&compact=1` | OAuth 2.1 (`S256` PKCE) or `Authorization: Bearer` | `10` |
-| **Privacy & Compliance Core** | `https://mcp.makemula.ai/mcp?preset=privacy-core&compact=1` | OAuth 2.1 or `Authorization: Bearer` | `5` |
-| **Full Canonical Suite** | `https://mcp.makemula.ai/mcp` | OAuth 2.1 or `Authorization: Bearer` | `32` |
+| **Demo Sandbox (Start Here)** | `https://mcp.makemula.ai/mcp?preset=demo` | None (`noauth`) | `5` |
+| **Partner Core (Token-Lean)** | `https://mcp.makemula.ai/mcp?preset=core&compact=1` | OAuth 2.1 (`S256` PKCE) or `Authorization: Bearer` | `8` |
+| **Privacy & Compliance Core** | `https://mcp.makemula.ai/mcp?preset=privacy-core&compact=1` | OAuth 2.1 or `Authorization: Bearer` | `4` |
+| **Full Canonical Suite** | `https://mcp.makemula.ai/mcp` | OAuth 2.1 or `Authorization: Bearer` | `28` |
 
 ### Claude Code & OpenAI Codex CLI
 
@@ -92,7 +101,7 @@ Want a tailored multi-server configuration for your exact ad server, wrapper, SS
 
 ---
 
-## Core AdOps Capabilities (32 Canonical Tools)
+## Core AdOps Capabilities (28 Canonical Tools)
 
 | Domain | What Your Team Can Run |
 | :--- | :--- |

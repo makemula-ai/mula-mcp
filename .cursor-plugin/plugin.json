@@ -1,7 +1,7 @@
 {
   "name": "mula-mcp",
   "displayName": "Mula MCP",
-  "description": "Governed publisher AdOps and yield MCP server for Google Ad Manager 360 draft staging, Prebid ortb2 signal survival audits, FreeWheel CTV VAST pod preflight, and AdCP v3.1.1 deals.",
+  "description": "Read-only sandbox and draft-only publisher AdOps MCP server for GAM 360, Prebid ortb2 audits, CTV VAST QA, and AdCP v3.1.1.",
   "version": "1.5.1",
   "logo": "https://makemula.ai/mula-icon-512.png",
   "homepage": "https://makemula.ai",
