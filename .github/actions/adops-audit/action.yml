@@ -1,0 +1,46 @@
+name: 'Mula AdOps Audit'
+description: 'Audit publisher /ads.txt hygiene, GPT/Prebid HTML signals, and /.well-known/ads-agent.json readiness with zero SaaS login.'
+branding:
+  icon: 'shield'
+  color: 'orange'
+inputs:
+  domain:
+    description: 'Public publisher domain to audit (e.g. mulatimes.com).'
+    required: true
+  fail-on-high:
+    description: 'Fail workflow if HIGH severity findings are detected (true/false).'
+    required: false
+    default: 'false'
+  timeout:
+    description: 'HTTP timeout per request in seconds.'
+    required: false
+    default: '10'
+outputs:
+  high-severity-count:
+    description: 'Number of HIGH severity AdOps findings detected.'
+    value: ${{ steps.audit.outputs.high_severity_count }}
+  report-json:
+    description: 'Compact JSON audit summary.'
+    value: ${{ steps.audit.outputs.report_json }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Run Mula AdOps CLI Auditor
+      id: audit
+      shell: bash
+      run: |
+        set -euo pipefail
+        REPORT_FILE="$(mktemp)"
+        FLAGS=("--json" "--timeout=${{ inputs.timeout }}")
+        if [ "${{ inputs.fail-on-high }}" = "true" ]; then
+          FLAGS+=("--fail-on-high")
+        fi
+        set +e
+        python3 "${{ github.action_path }}/../../../tools/mula_adops_audit.py" "${{ inputs.domain }}" "${FLAGS[@]}" > "${REPORT_FILE}"
+        RC=$?
+        set -e
+        HIGH_CNT="$(python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(d.get("high_severity_count", 0))' "${REPORT_FILE}" 2>/dev/null || echo "1")"
+        echo "high_severity_count=${HIGH_CNT}" >> "${GITHUB_OUTPUT}"
+        echo "report_json=$(python3 -c 'import json,sys; print(json.dumps(json.load(open(sys.argv[1]))))' "${REPORT_FILE}" 2>/dev/null || echo '{}')" >> "${GITHUB_OUTPUT}"
+        cat "${REPORT_FILE}"
+        exit "${RC}"
