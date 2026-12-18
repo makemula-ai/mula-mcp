@@ -118,10 +118,19 @@ Want a tailored multi-server configuration for your exact ad server, wrapper, SS
 
 ## Included Open Publisher Utilities (`MIT`)
 
+- [`tools/mula_adops_audit.py`](./tools/mula_adops_audit.py) & [`.github/actions/adops-audit/action.yml`](./.github/actions/adops-audit/action.yml) — Zero-dependency Python CLI & reusable GitHub Action that checks `/ads.txt` hygiene (`DIRECT`/`RESELLER`, duplicates, syntax errors), eager `<head>` GPT / static unit path exposure, Prebid/CMP signals, and `/.well-known/ads-agent.json` readiness in CI/CD (`python3 tools/mula_adops_audit.py mulatimes.com --json --fail-on-high`).
 - [`tools/mula_privacy_gatekeeper.js`](./tools/mula_privacy_gatekeeper.js) — Zero-dependency, self-hostable `~30 KB` `<head>` privacy gatekeeper that holds non-exempt 3P tags until CMP resolution, honors `Sec-GPC: 1`, and preserves lawful contextual bidding (`ltd=1` / `rdp=1`).
 - [`tools/ortb2_console_audit.js`](./tools/ortb2_console_audit.js) — Read-only Chrome DevTools snippet to capture live Prebid `ortb2`, `user.ext.eids`, RTD providers, and GPT targeting for instant analysis at [makemula.ai/signal-auditor](https://makemula.ai/signal-auditor).
 - [`server.json`](./server.json) — Official MCP Registry manifest (`2025-12-11` schema) for `ai.makemula/mula-mcp`.
 - [`configs/`](./configs/) — Ready-to-copy client configurations for Claude Desktop, Cursor, and Google Antigravity.
+
+```yaml
+# Example GitHub Actions check before deploying publisher templates
+- uses: makemula-ai/mula-mcp/.github/actions/adops-audit@main
+  with:
+    domain: mulatimes.com
+    fail-on-high: 'true'
+```
 
 ---
 
